@@ -1,0 +1,5 @@
+{
+  "watch": ["server.js"],
+  "ignore": ["storage/*", "scripts/*", "public/*.map", "*.log"],
+  "ext": "js,json"
+}

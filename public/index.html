@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ChatClone — demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header>
+        <h1>Chatgpt clone</h1>
+        <p class="muted">
+          Text chat, image vision, file upload, and reminder agent
+        </p>
+      </header>
+
+      <main>
+        <!-- Tabs navigation -->
+        <nav class="tabs card" role="tablist" aria-label="Features">
+          <button
+            type="button"
+            class="tab-btn active"
+            data-tab="chat"
+            role="tab"
+            aria-selected="true"
+          >
+            Chat
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="vision"
+            role="tab"
+            aria-selected="false"
+          >
+            Vision
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="upload"
+            role="tab"
+            aria-selected="false"
+          >
+            Upload
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="reminders"
+            role="tab"
+            aria-selected="false"
+          >
+            Reminders
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-tab="files"
+            role="tab"
+            aria-selected="false"
+          >
+            Files
+          </button>
+        </nav>
+
+        <div class="tab-content">
+          <!-- Chat panel -->
+          <section class="tab-panel" data-panel="chat">
+            <section class="chat card">
+              <div id="chatLog" class="chat-log"></div>
+              <form id="chatForm" class="chat-form">
+                <input
+                  id="chatInput"
+                  placeholder="Ask something..."
+                  autocomplete="off"
+                />
+                <button type="submit">Send</button>
+              </form>
+            </section>
+          </section>
+
+          <!-- Vision panel -->
+          <section class="tab-panel" data-panel="vision" hidden>
+            <div class="card">
+              <h3>Vision / Image</h3>
+              <form id="visionForm">
+                <input
+                  type="file"
+                  id="visionFile"
+                  name="image"
+                  accept="image/*"
+                />
+                <input
+                  type="text"
+                  id="visionPrompt"
+                  placeholder="What would you like to ask about this image?"
+                />
+                <button type="submit">Analyze image</button>
+              </form>
+              <div id="visionResult" class="result"></div>
+            </div>
+          </section>
+
+          <!-- Upload panel -->
+          <section class="tab-panel" data-panel="upload" hidden>
+            <div class="card">
+              <h3>Upload file (pdf or txt)</h3>
+              <form id="uploadForm">
+                <input
+                  type="file"
+                  id="fileInput"
+                  name="file"
+                  accept=".pdf,text/plain"
+                />
+                <button type="submit">Upload</button>
+              </form>
+              <div id="uploadResult" class="result"></div>
+            </div>
+          </section>
+
+          <!-- Reminders panel -->
+          <section class="tab-panel" data-panel="reminders" hidden>
+            <div class="card">
+              <h3>Set a reminder</h3>
+              <form id="reminderForm">
+                <input
+                  type="email"
+                  id="remEmail"
+                  placeholder="Your email"
+                  required
+                />
+                <input
+                  type="text"
+                  id="remText"
+                  placeholder="Reminder text"
+                  required
+                />
+                <input type="datetime-local" id="remDate" required />
+                <button type="submit">Schedule</button>
+              </form>
+              <div id="reminderResult" class="result"></div>
+              <h4>Scheduled reminders</h4>
+              <ul id="remList"></ul>
+            </div>
+          </section>
+
+          <!-- Files panel -->
+          <section class="tab-panel" data-panel="files" hidden>
+            <div class="card file-list">
+              <h3>Uploaded files</h3>
+              <ul id="filesList"></ul>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+{"prompt":"Translate to French: Hello","completion":"Bonjour"}
+{"prompt":"Translate to French: Good night","completion":"Bonne nuit"}
+{"prompt":"Classify sentiment: I love this!","completion":"positive"}
+{"prompt":"Classify sentiment: This is terrible","completion":"negative"}
